@@ -15,7 +15,7 @@ stages:
     displayName: "python installl"
     jobs:
       - job: build_and_push
-        displayName: "Build python 3:9.0 project and push image to ACR"
+        displayName: "Build python 3:11.0 project and push image to ACR"
         steps:
           # 1️⃣ Install python install
         - task: UsePythonVersion@0
