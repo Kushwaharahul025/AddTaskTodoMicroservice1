@@ -1,0 +1,27 @@
+trigger:
+  - main
+
+pool:
+  name: Default   # ya apne agent pool ka naam likh
+
+variables:
+  imageName: 'AddTaskTodoMicroservice'         # docker image name
+  tag: '$(Build.BuildId)'    # build number tag
+  acrServiceConnection: 'rohan-acr-conn'   # Azure service connection ka naam (important)
+  repository: 'rohanacr123'    # ACR repository name (optional, mostly same as image name)
+
+stages:
+  - stage: 
+    displayName: "python installl"
+    jobs:
+      - job: build_and_push
+        displayName: "Build python 3:9.0 project and push image to ACR"
+        steps:
+          # 1️⃣ Install python install
+        - task: UsePythonVersion@0
+          inputs:
+            versionSpec: '3.9'
+            addToPath: true
+            architecture: 'x64'
+
+          
