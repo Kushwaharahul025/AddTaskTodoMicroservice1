@@ -2,7 +2,7 @@ trigger:
   - main
 
 pool:
-  name: Default   # your self-hosted agent pool name
+  name: Default   # self-hosted agent pool
 
 variables:
   imageName: 'AddTaskTodoMicroservice'
@@ -16,13 +16,16 @@ stages:
     jobs:
       - job: build_and_push
         displayName: "Install Python 3.9 and Push Image to ACR"
+        # ✅ Set global environment for all scripts
+        environment:
+          DEBIAN_FRONTEND: noninteractive
         steps:
 
           # ✅ Fix timezone issue
           - script: |
               echo "Setting timezone to Asia/Kolkata..."
               sudo ln -fs /usr/share/zoneinfo/Asia/Kolkata /etc/localtime
-              sudo DEBIAN_FRONTEND=noninteractive apt-get install -y tzdata
+              sudo apt-get install -y tzdata
               sudo dpkg-reconfigure --frontend noninteractive tzdata
             displayName: "Configure Timezone (Fix tzdata prompt)"
 
