@@ -2,7 +2,7 @@ trigger:
   - main
 
 pool:
-  name: rahul   # your agent pool name
+  name: aarav   # your agent pool name
 
 variables:
   imageName: 'AddTaskTodoMicroservice'
@@ -18,24 +18,24 @@ stages:
         displayName: "Install Python 3.9 and Push Image to ACR"
         steps:
 
-          # # 1️⃣ Install Python 3.9 manually (for self-hosted agent)
-          # - script: |
-          #     sudo apt update
-          #     sudo apt install -y software-properties-common
-          #     sudo add-apt-repository ppa:deadsnakes/ppa -y
-          #     sudo apt update
-          #     sudo apt install -y python3.9 python3.9-venv python3.9-distutils
-          #     python3.9 --version
-          #     curl -sS https://bootstrap.pypa.io/get-pip.py | sudo python3.9
-          #     python3.9 -m pip install --upgrade pip
-          #   displayName: "Install Python 3.9 on Self-Hosted Agent"
+          # 1️⃣ Install Python 3.9 manually (for self-hosted agent)
+          - script: |
+              sudo apt update
+              sudo apt install -y software-properties-common
+              sudo add-apt-repository ppa:deadsnakes/ppa -y
+              sudo apt update
+              sudo apt install -y python3.9 python3.9-venv python3.9-distutils
+              python3.9 --version
+              curl -sS https://bootstrap.pypa.io/get-pip.py | sudo python3.9
+              python3.9 -m pip install --upgrade pip
+            displayName: "Install Python 3.9 on Self-Hosted Agent"
 
-          # # 2️⃣ Set Python 3.9 as default path
-          # - script: |
-          #     echo "##vso[task.prependpath]/usr/bin"
-          #     python3.9 --version
-          #     pip3.9 --version
-          #   displayName: "Configure Python Path"
+          # 2️⃣ Set Python 3.9 as default path
+          - script: |
+              echo "##vso[task.prependpath]/usr/bin"
+              python3.9 --version
+              pip3.9 --version
+            displayName: "Configure Python Path"
 
            # 4️⃣ Docker Login (to ACR)
           - task: Docker@2
