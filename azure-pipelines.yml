@@ -2,7 +2,7 @@ trigger:
   - main
 
 pool:
-  name: Default   # your agent pool name
+  name: Default   # your self-hosted agent pool name
 
 variables:
   imageName: 'AddTaskTodoMicroservice'
@@ -18,7 +18,15 @@ stages:
         displayName: "Install Python 3.9 and Push Image to ACR"
         steps:
 
-          # 1️⃣ Install Python 3.9 manually (for self-hosted agent)
+          # ✅ Fix timezone issue
+          - script: |
+              echo "Setting timezone to Asia/Kolkata..."
+              sudo ln -fs /usr/share/zoneinfo/Asia/Kolkata /etc/localtime
+              sudo DEBIAN_FRONTEND=noninteractive apt-get install -y tzdata
+              sudo dpkg-reconfigure --frontend noninteractive tzdata
+            displayName: "Configure Timezone (Fix tzdata prompt)"
+
+          # ✅ Install Python 3.9
           - script: |
               sudo apt update
               sudo apt install -y software-properties-common
@@ -30,30 +38,28 @@ stages:
               python3.9 -m pip install --upgrade pip
             displayName: "Install Python 3.9 on Self-Hosted Agent"
 
-          # 2️⃣ Set Python 3.9 as default path
+          # ✅ Set Python Path
           - script: |
               echo "##vso[task.prependpath]/usr/bin"
               python3.9 --version
               pip3.9 --version
             displayName: "Configure Python Path"
 
-           # 4️⃣ Docker Login (to ACR)
+          # ✅ Login to ACR
           - task: Docker@2
             displayName: "Login to Azure Container Registry"
             inputs:
-              containerRegistry: 'rohan-acr-conn'
+              containerRegistry: '$(acrServiceConnection)'
               command: 'login'
 
-          # 5️⃣ Docker Build and Push
+          # ✅ Build & Push Docker Image
           - task: Docker@2
             displayName: "Build and Push Docker image to ACR"
             inputs:
               containerRegistry: '$(acrServiceConnection)'
               repository: '$(repository)'
               command: 'buildAndPush'
-              Dockerfile: '**/Dockerfile'    # path to your Dockerfile
+              Dockerfile: '**/Dockerfile'
               tags: |
                 $(tag)
                 latest
-
-        
