@@ -2,7 +2,7 @@ trigger:
   - main
 
 pool:
-  name: rahul   # self-hosted agent pool name
+  name: aarav   # self-hosted agent pool name
 
 variables:
   imageName: 'AddTaskTodoMicroservice'
