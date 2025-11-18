@@ -8,7 +8,7 @@ variables:
   imageName: 'AddTaskTodoMicroservice'
   tag: '$(Build.BuildId)'
   acrServiceConnection: 'rohan-acr-conn'
-  repository: 'rohanacr123.azurecr.io'
+  repository: 'addtask-todo-app'   # <-- ONLY Image/Repo name (NOT ACR name)
 
 stages:
   - stage: Build
@@ -18,17 +18,6 @@ stages:
         displayName: "Install Python 3.9 and Push Image to ACR"
         steps:
 
-          # # ✅ Fix timezone issue (tzdata prompt remove)
-          # - script: |
-          #     echo "Setting timezone to Asia/Kolkata..."
-          #     sudo ln -fs /usr/share/zoneinfo/Asia/Kolkata /etc/localtime
-          #     sudo apt-get install -y tzdata
-          #     sudo dpkg-reconfigure --frontend noninteractive tzdata
-          #   displayName: "Configure Timezone (Fix tzdata prompt)"
-          #   env:
-          #     DEBIAN_FRONTEND: noninteractive
-
-          # ✅ Install Python 3.9
           - script: |
               sudo apt update
               sudo apt install -y software-properties-common
@@ -39,24 +28,21 @@ stages:
               curl -sS https://bootstrap.pypa.io/get-pip.py | sudo python3.9
               python3.9 -m pip install --upgrade pip
             displayName: "Install Python 3.9 on Self-Hosted Agent"
-            # env:
-            #   DEBIAN_FRONTEND: noninteractive
 
-          # ✅ Set Python Path
           - script: |
               echo "##vso[task.prependpath]/usr/bin"
               python3.9 --version
               pip3.9 --version
             displayName: "Configure Python Path"
 
-          # ✅ Login to ACR
+          # Login to ACR
           - task: Docker@2
             displayName: "Login to Azure Container Registry"
             inputs:
               containerRegistry: '$(acrServiceConnection)'
               command: 'login'
 
-          # ✅ Build & Push Docker Image
+          # Build & Push
           - task: Docker@2
             displayName: "Build and Push Docker image to ACR"
             inputs:
