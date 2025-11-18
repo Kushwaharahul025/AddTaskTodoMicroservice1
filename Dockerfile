@@ -1,11 +1,14 @@
-# Use Ubuntu 22.04 (supported by Microsoft SQL ODBC)
 FROM ubuntu:22.04
+
+ARG DEBIAN_FRONTEND=noninteractive
+ENV TZ=Asia/Kolkata
 
 WORKDIR /app
 
-# Install Python and ODBC driver
 RUN apt-get update && \
-    apt-get install -y curl gnupg2 software-properties-common unixodbc unixodbc-dev apt-transport-https && \
+    apt-get install -y curl gnupg2 software-properties-common unixodbc unixodbc-dev apt-transport-https tzdata && \
+    ln -fs /usr/share/zoneinfo/Asia/Kolkata /etc/localtime && \
+    dpkg-reconfigure --frontend noninteractive tzdata && \
     add-apt-repository ppa:deadsnakes/ppa -y && \
     apt-get update && \
     apt-get install -y python3.9 python3.9-distutils python3.9-venv && \
