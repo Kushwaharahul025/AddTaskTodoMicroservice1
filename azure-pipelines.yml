@@ -8,7 +8,7 @@ variables:
   imageName: 'AddTaskTodoMicroservice'
   tag: '$(Build.BuildId)'
   acrServiceConnection: 'rohitacr12'
-  repository: 'addtask-todo-app'   # <-- ONLY Image/Repo name (NOT ACR name)
+  repository: 'devacrrahul4'   # <-- ONLY Image/Repo name (NOT ACR name)
 
 stages:
   - stage: Build
