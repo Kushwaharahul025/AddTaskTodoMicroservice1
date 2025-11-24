@@ -2,12 +2,12 @@ trigger:
   - main
 
 pool:
-  name: aarav   # self-hosted agent pool name
+  name: Default   # self-hosted agent pool name
 
 variables:
   imageName: 'AddTaskTodoMicroservice'
   tag: '$(Build.BuildId)'
-  acrServiceConnection: 'rohan-acr-conn'
+  acrServiceConnection: 'rohitacr12'
   repository: 'addtask-todo-app'   # <-- ONLY Image/Repo name (NOT ACR name)
 
 stages:
