@@ -7,9 +7,7 @@ pool:
 variables:
   imageName: 'AddTaskTodoMicroservice'
   tag: '$(Build.BuildId)'
-  acrServiceConnection: 'rohitacr12'
-  repository: 'devacrrahul4'   # <-- ONLY Image/Repo name (NOT ACR name)
-
+  
 stages:
   - stage: Build
     displayName: "Python 3.9 Setup and Build"
@@ -39,14 +37,14 @@ stages:
           - task: Docker@2
             displayName: "Login to Azure Container Registry"
             inputs:
-              containerRegistry: '$(acrServiceConnection)'
+              containerRegistry: 'rohitacr12'
               command: 'login'
 
           # Build & Push
           - task: Docker@2
             displayName: "Build and Push Docker image to ACR"
             inputs:
-              containerRegistry: '$(acrServiceConnection)'
+              containerRegistry: 'rohitacr12'
               repository: '$(repository)'
               command: 'buildAndPush'
               Dockerfile: '**/Dockerfile'
