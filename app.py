@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import os
 
 # Fetch the connection string from the environment variable
-connection_string = os.environ.get('CONNECTION_STRING')
+connection_string = "Driver={ODBC Driver 17 for SQL Server};Server=tcp:rahul123.database.windows.net,1433;Database=todoapp1;Uid=admin12;Pwd=Pratik$@9506;Encrypt=yes;TrustServerCertificate=no;Connection Timeout=30"
 
 # Check if the connection string is available
 if connection_string:
