@@ -39,7 +39,7 @@ stages:
           - task: SonarQubePrepare@6
             displayName: "Prepare SonarQube Scanner"
             inputs:
-              SonarQube: 'rohitsonar12-conn'
+              SonarQube: 'rohitsonar123'
               scannerMode: 'CLI'
               configMode: 'manual'
               cliProjectKey: '$(sonarProjectKey)'
