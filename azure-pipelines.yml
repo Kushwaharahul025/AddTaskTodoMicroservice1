@@ -53,7 +53,7 @@ stages:
           # ---------- 3. Save Report ----------
           - script: |
               echo "Generating SonarQube TXT Report..."
-              curl "$SONAR_HOST_URL/api/issues/search?componentKeys=$(sonarProjectKey)" \
+              curl "http://74.225.28.87:9000/api/issues/search?componentKeys=$(sonarProjectKey)" \
                   -u "$SONARQUBE_TOKEN:" > $(sonarReport)
             displayName: "Save SonarQube Report as TXT"
 
