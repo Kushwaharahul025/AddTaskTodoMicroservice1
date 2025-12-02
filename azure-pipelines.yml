@@ -35,7 +35,7 @@ stages:
               python3.9 --version
             displayName: "Configure Python Path"
 
-          # ---------- 1. Prepare SonarQube  ----------
+          # ---------- 1. Prepare SonarQube ----------
           - task: SonarQubePrepare@6
             displayName: "Prepare SonarQube Scanner"
             inputs:
@@ -52,11 +52,14 @@ stages:
               jdkversion: 'JAVA_HOME_21_X64'
             displayName: "Run SonarQube Analysis"
 
-          # ---------- 3. Save Report ----------
+          # ---------- 3. Save SonarQube Report ----------
           - script: |
               echo "Generating SonarQube TXT Report..."
-              curl "http://74.225.28.87:9000/api/issues/search?componentKeys=$(sonarProjectKey)" \
-                  -u "$SONARQUBE_TOKEN:" > $(sonarReport)
+              curl -u "$(SONARQUBE_TOKEN):" \
+                "http://74.225.28.87:9000/api/issues/search?componentKeys=$(sonarProjectKey)" \
+                > $(sonarReport)
+
+              echo "Report saved to $(sonarReport)"
             displayName: "Save SonarQube Report as TXT"
 
           - task: PublishBuildArtifacts@1
