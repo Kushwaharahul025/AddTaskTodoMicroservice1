@@ -48,6 +48,8 @@ stages:
 
           # ---------- 2. Run Analysis ----------
           - task: SonarQubeAnalyze@6
+            inputs:
+              jdkversion: 'JAVA_HOME_21_X64'
             displayName: "Run SonarQube Analysis"
 
           # ---------- 3. Save Report ----------
