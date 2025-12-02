@@ -2,47 +2,78 @@ trigger:
   - main
 
 pool:
-  name: Default   # self-hosted agent pool name
+  name: Default
 
 variables:
   repository: 'addtask-todo-app'
   tag: '$(Build.BuildId)'
-  
+  sonarProjectKey: 'python-app'
+  sonarProjectName: 'python-app'
+  sonarReport: 'sonar-report.txt'
+
 stages:
   - stage: Build
-    displayName: "Python 3.9 Setup and Build"
+    displayName: "Python 3.9 Setup, SonarQube Scan, Docker Build"
     jobs:
       - job: build_and_push
-        displayName: "Install Python 3.9 and Push Image to ACR"
         steps:
 
+          # ---------- Install Python ----------
           - script: |
               sudo apt update
               sudo apt install -y software-properties-common
               sudo add-apt-repository ppa:deadsnakes/ppa -y
               sudo apt update
               sudo apt install -y python3.9 python3.9-venv python3.9-distutils
-              python3.9 --version
               curl -sS https://bootstrap.pypa.io/get-pip.py | sudo python3.9
               python3.9 -m pip install --upgrade pip
-            displayName: "Install Python 3.9 on Self-Hosted Agent"
+            displayName: "Install Python 3.9"
 
+          # ---------- Configure Path ----------
           - script: |
               echo "##vso[task.prependpath]/usr/bin"
               python3.9 --version
-              pip3.9 --version
             displayName: "Configure Python Path"
 
-          # Login to ACR
+          # ---------- 1. Prepare SonarQube  ----------
+          - task: SonarQubePrepare@6
+            displayName: "Prepare SonarQube Scanner"
+            inputs:
+              SonarQube: 'rohitsonar12-conn'
+              scannerMode: 'CLI'
+              configMode: 'manual'
+              cliProjectKey: '$(sonarProjectKey)'
+              cliProjectName: '$(sonarProjectName)'
+              cliSources: '.'
+
+          # ---------- 2. Run Analysis ----------
+          - task: SonarQubeAnalyze@6
+            displayName: "Run SonarQube Analysis"
+
+          # ---------- 3. Save Report ----------
+          - script: |
+              echo "Generating SonarQube TXT Report..."
+              curl "$SONAR_HOST_URL/api/issues/search?componentKeys=$(sonarProjectKey)" \
+                  -u "$SONARQUBE_TOKEN:" > $(sonarReport)
+            displayName: "Save SonarQube Report as TXT"
+
+          - task: PublishBuildArtifacts@1
+            inputs:
+              pathToPublish: '$(sonarReport)'
+              artifactName: 'sonar-report'
+              publishLocation: 'Container'
+            displayName: "Publish Sonar Report Artifact"
+
+          # ---------- Login ACR ----------
           - task: Docker@2
-            displayName: "Login to Azure Container Registry"
+            displayName: "Login to ACR"
             inputs:
               containerRegistry: 'rohitacr12'
               command: 'login'
 
-          # Build & Push
+          # ---------- Build & Push ----------
           - task: Docker@2
-            displayName: "Build and Push Docker image to ACR"
+            displayName: "Build and Push Docker image"
             inputs:
               containerRegistry: 'rohitacr12'
               repository: '$(repository)'
