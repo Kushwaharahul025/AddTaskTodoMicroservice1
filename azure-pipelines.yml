@@ -56,7 +56,7 @@ stages:
           - script: |
               echo "Generating SonarQube TXT Report..."
               curl -u "$(SONARQUBE_TOKEN):" \
-                "http://74.225.28.87:9000/api/issues/search?componentKeys=$(sonarProjectKey)" \
+                "http://20.57.33.159:9000/api/issues/search?componentKeys=$(sonarProjectKey)" \
                 > $(sonarReport)
 
               echo "Report saved to $(sonarReport)"
