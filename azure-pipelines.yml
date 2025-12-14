@@ -2,7 +2,7 @@ trigger:
   - main
 
 pool:
-  name: aarav
+  name: Default
 
 variables:
   repository: 'addtask-todo-app'
