@@ -7,8 +7,8 @@ pool:
 variables:
   repository: 'addtask-todo-app'
   tag: '$(Build.BuildId)'
-  sonarProjectKey: 'python-app'
-  sonarProjectName: 'python-app'
+  sonarProjectKey: '3-Tier_Application_AddTaskTodoMicroservice.git_6aeca7b3-e81e-4d6a-b6eb-35b84114b673'
+  sonarProjectName: 'AddTaskTodoMicroservice.git'
   sonarReport: 'sonar-report.txt'
 
 stages:
